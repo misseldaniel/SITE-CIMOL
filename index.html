@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Descubra produtos especiais na Maddfam.">
+    <title>Maddfam — boas escolhas para o seu dia</title>
+    <script src="theme.js"></script>
+    <script src="products-data.js" defer></script>
+    <script src="category-menu.js" defer></script>
+    <script src="customer-account.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="topbar">Na compra acima de R$499,99 ganhe frete grátis</div>
+
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Maddfam, início"><img class="brand-logo" src="assets/maddfam-logo.png" alt=""></a>
+        <form class="search" role="search">
+            <label class="sr-only" for="search-input">Buscar produtos</label>
+            <input id="search-input" type="search" placeholder="O que você está procurando?">
+            <button type="submit" aria-label="Buscar">⌕</button>
+        </form>
+        <a class="customer-account" href="purchases.html">
+            <span class="customer-greeting">Cadastre-se</span>
+            <span class="customer-orders">Antes da compra</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+            <span aria-hidden="true">☾</span>
+        </button>
+        <button class="cart-button" type="button" aria-label="Carrinho com 0 produtos">
+            <span aria-hidden="true">♧</span>
+            <span class="cart-label">Carrinho</span>
+            <span class="cart-count" aria-live="polite">0</span>
+        </button>
+    </header>
+
+    <div class="account-overlay" hidden></div>
+    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-registration-title" aria-describedby="account-registration-description" aria-hidden="true" tabindex="-1">
+        <button class="account-close" type="button" aria-label="Fechar cadastro">×</button>
+        <p class="eyebrow">CADASTRO DO CLIENTE</p>
+        <h2 id="account-registration-title">Cadastre seus dados</h2>
+        <p class="account-description" id="account-registration-description">Salve nome, e-mail e telefone para agilizar sua compra. Este cadastro demonstrativo fica apenas neste navegador; não há senha, login protegido nem sincronização com uma loja.</p>
+        <form class="account-form">
+            <label class="account-name">Nome completo
+                <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="account-email">E-mail
+                <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="account-phone">Telefone
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            </label>
+            <p class="account-feedback" role="status" aria-live="polite" hidden></p>
+            <button class="account-submit" type="submit">Salvar cadastro</button>
+        </form>
+        <div class="account-registration-success" hidden>
+            <p class="account-feedback success" role="status" aria-live="polite">Cadastro salvo neste navegador. Seus dados serão preenchidos no checkout.</p>
+            <a class="account-submit" href="purchases.html">Minha conta</a>
+        </div>
+    </section>
+
+    <div class="cart-overlay" hidden></div>
+    <aside class="cart-drawer" aria-hidden="true" aria-labelledby="cart-title" inert>
+        <div class="cart-drawer-header">
+            <div>
+                <p class="eyebrow">SUA COMPRA</p>
+                <h2 id="cart-title">Carrinho</h2>
+            </div>
+            <button class="cart-close" type="button" aria-label="Fechar carrinho">×</button>
+        </div>
+        <div class="cart-items" aria-live="polite"></div>
+        <div class="cart-empty">
+            <span aria-hidden="true">♧</span>
+            <p>Seu carrinho está vazio</p>
+            <button class="cart-continue" type="button">Continuar comprando</button>
+        </div>
+        <div class="cart-footer" hidden>
+            <div class="cart-total">
+                <span>Subtotal dos produtos</span>
+                <strong>R$ 0,00</strong>
+            </div>
+            <p class="cart-shipping-note">Frete e cupons no checkout.</p>
+            <button class="checkout-button" type="button">Finalizar compra</button>
+        </div>
+    </aside>
+
+    <nav class="category-nav" id="categorias" aria-label="Navegação e categorias de produtos">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <details class="category-dropdown">
+            <summary class="category-dropdown-toggle">Categorias</summary>
+            <div class="category-dropdown-menu" aria-label="Categorias">
+                <a href="#produtos" data-category="casa">Casa</a>
+                <a href="#produtos" data-category="tecnologia">Tecnologia</a>
+                <a href="#produtos" data-category="acessorios">Acessórios</a>
+                <a href="#produtos" data-category="bem-estar">Bem-estar</a>
+            </div>
+        </details>
+        <a class="selected" href="#produtos" data-category="todos">Todos</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="inicio" aria-label="Destaques da Maddfam" aria-roledescription="carrossel">
+            <article class="hero-slide is-active" aria-roledescription="slide" aria-label="1 de 4" aria-hidden="false">
+                <div class="hero-copy">
+                    <p class="eyebrow">BEM-VINDO À MADDFAM</p>
+                    <h1>Boas escolhas<br>para o seu dia.</h1>
+                    <p>Encontre novidades e pequenos favoritos para deixar a rotina mais especial.</p>
+                    <a class="primary-button" href="#produtos">Descobrir produtos <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-art hero-art-logo" aria-hidden="true">
+                    <img src="assets/maddfam-logo.png" alt="">
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="2 de 4" aria-hidden="true">
+                <div class="hero-copy">
+                    <p class="eyebrow">UM TOQUE DE ACONCHEGO</p>
+                    <h1>Sua casa,<br>mais acolhedora.</h1>
+                    <p>Peças especiais para deixar cada cantinho com a sua cara.</p>
+                    <a class="primary-button" href="#produtos" data-category="casa">Ver produtos para casa <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-art hero-art-peach" aria-hidden="true">
+                    <img src="assets/relogio-parede.png" alt="">
+                    <span class="hero-note">detalhes que<br>fazem a diferença</span>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="3 de 4" aria-hidden="true">
+                <div class="hero-copy">
+                    <p class="eyebrow">TECNOLOGIA PARA A ROTINA</p>
+                    <h1>Seu som favorito,<br>sempre por perto.</h1>
+                    <p>Mais conforto e praticidade para acompanhar o seu dia.</p>
+                    <a class="primary-button" href="#produtos" data-category="tecnologia">Ver tecnologia <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-art hero-art-blue" aria-hidden="true">
+                    <img src="assets/fone.png" alt="Fone gamer RGB">
+                    <span class="hero-note">leve com<br>você</span>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="4 de 4" aria-hidden="true">
+                <div class="hero-copy">
+                    <p class="eyebrow">BEM-ESTAR NO DIA A DIA</p>
+                    <h1>Pequenos cuidados,<br>bons momentos.</h1>
+                    <p>Encontre novos favoritos para cuidar de você em qualquer lugar.</p>
+                    <a class="primary-button" href="#produtos" data-category="bem-estar">Descobrir bem-estar <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-art hero-art-green" aria-hidden="true">
+                    <img src="assets/garrafa.png" alt="Garrafa térmica preta">
+                    <span class="hero-note">um respiro<br>na rotina</span>
+                </div>
+            </article>
+            <div class="hero-controls" aria-label="Controles do carrossel">
+                <button class="hero-arrow hero-previous" type="button" aria-label="Slide anterior">←</button>
+                <div class="hero-dots" aria-label="Escolher slide">
+                    <button class="hero-dot is-active" type="button" aria-label="Ir para o slide 1" aria-current="true"></button>
+                    <button class="hero-dot" type="button" aria-label="Ir para o slide 2"></button>
+                    <button class="hero-dot" type="button" aria-label="Ir para o slide 3"></button>
+                    <button class="hero-dot" type="button" aria-label="Ir para o slide 4"></button>
+                </div>
+                <button class="hero-arrow hero-next" type="button" aria-label="Próximo slide">→</button>
+                <button class="hero-pause" type="button" aria-label="Pausar carrossel" aria-pressed="false">Pausar</button>
+                <span class="hero-index" aria-hidden="true">01 / 04</span>
+            </div>
+        </section>
+
+        <section class="products-section" id="produtos">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SELEÇÃO ESPECIAL</p>
+                    <h2>Favoritos da semana</h2>
+                </div>
+                <p>Descubra algo novo para chamar de seu.</p>
+            </div>
+
+            <form class="price-filter" aria-label="Filtrar produtos por preço">
+                <label for="price-min">Preço mínimo
+                    <input id="price-min" name="min" type="number" min="0" step="0.01" inputmode="decimal" placeholder="R$ 0,00">
+                </label>
+                <label for="price-max">Preço máximo
+                    <input id="price-max" name="max" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sem limite">
+                </label>
+                <button type="submit">Aplicar preço</button>
+                <button class="price-clear" type="reset">Limpar</button>
+            </form>
+
+            <div class="product-grid">
+                <article class="product-card" data-id="relogio-parede" data-category="casa" data-name="relógio de parede" data-description="Relógio de parede analógico com mostrador branco minimalista e moldura preta. Um toque funcional e elegante para sua casa.">
+                    <a class="product-detail-link" href="product.html?id=relogio-parede" aria-label="Ver detalhes de Relógio de Parede Minimalista">
+                        <div class="product-art art-peach"><img src="assets/relogio-parede.png" alt="Relógio de parede analógico branco com moldura preta"></div>
+                        <p class="product-category">CASA</p>
+                        <h3>Relógio de Parede Minimalista</h3>
+                        <p class="product-description">Design clean para acompanhar sua rotina e decorar qualquer ambiente.</p>
+                        <p class="price">R$ 89,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=relogio-parede">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="caixa-som-bluetooth" data-category="casa" data-name="caixa de som bluetooth" data-description="Caixa de som Bluetooth portátil com acabamento preto e grade azul. Leve sua música para diferentes ambientes da casa.">
+                    <a class="product-detail-link" href="product.html?id=caixa-som-bluetooth" aria-label="Ver detalhes de Caixa de Som Bluetooth">
+                        <div class="product-art art-blue"><img src="assets/caixa-som.png" alt="Caixa de som portátil preta com grade azul"><span class="tag tag-new">NOVIDADE</span></div>
+                        <p class="product-category">CASA</p>
+                        <h3>Caixa de Som Bluetooth</h3>
+                        <p class="product-description">Som portátil para curtir suas músicas em qualquer cômodo.</p>
+                        <p class="price">R$ 179,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=caixa-som-bluetooth">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="fone-bluetooth" data-category="tecnologia" data-name="fone bluetooth" data-description="Fone Bluetooth leve e confortável para acompanhar música, chamadas e podcasts no dia a dia. Conectividade sem fio e design compacto para levar com você.">
+                    <a class="product-detail-link" href="product.html?id=fone-bluetooth" aria-label="Ver detalhes de Fone Bluetooth Leve">
+                        <div class="product-art art-blue"><img src="assets/fone.png" alt="Ilustração de fone gamer RGB"><span class="tag tag-new">NOVIDADE</span></div>
+                        <p class="product-category">TECNOLOGIA</p>
+                        <h3>Fone Bluetooth Leve</h3>
+                        <p class="product-description">Conforto e praticidade para ouvir seus favoritos onde estiver.</p>
+                        <p class="price">R$ 149,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=fone-bluetooth">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="kit-gamer" data-category="tecnologia" data-name="kit gamer" data-description="Kit gamer completo com headset, teclado RGB e mouse para uma experiência de jogo mais imersiva. Ideal para gamers que gostam de estilo, conforto e iluminação personalizada.">
+                    <a class="product-detail-link" href="product.html?id=kit-gamer" aria-label="Ver detalhes de Kit Gamer Completo">
+                        <div class="product-art art-blue"><img src="assets/kit-gamer.png" alt="Kit gamer com headset, teclado e mouse RGB"><span class="tag tag-new">NOVIDADE</span></div>
+                        <p class="product-category">TECNOLOGIA</p>
+                        <h3>Kit Gamer Completo</h3>
+                        <p class="product-description">Headset, teclado e mouse em um conjunto gamer com iluminação RGB.</p>
+                        <p class="price">R$ 499,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=kit-gamer">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="mouse-gamer" data-category="tecnologia" data-name="mouse gamer RGB" data-description="Mouse gamer com iluminação RGB, design ergonômico e laterais texturizadas para mais conforto e controle durante as partidas.">
+                    <a class="product-detail-link" href="product.html?id=mouse-gamer" aria-label="Ver detalhes de Mouse Gamer RGB">
+                        <div class="product-art art-blue"><img src="assets/mouse-gamer.png" alt="Mouse gamer RGB"><span class="tag tag-new">NOVIDADE</span></div>
+                        <p class="product-category">TECNOLOGIA</p>
+                        <h3>Mouse Gamer RGB</h3>
+                        <p class="product-description">Precisão, conforto e iluminação RGB para suas partidas.</p>
+                        <p class="price">R$ 129,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=mouse-gamer">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="teclado-gamer" data-category="tecnologia" data-name="teclado gamer RGB" data-description="Teclado gamer com iluminação RGB em várias cores, teclas confortáveis e layout completo para jogar ou trabalhar.">
+                    <a class="product-detail-link" href="product.html?id=teclado-gamer" aria-label="Ver detalhes de Teclado Gamer RGB">
+                        <div class="product-art art-blue"><img src="assets/teclado-gamer.png" alt="Teclado gamer com iluminação RGB"><span class="tag tag-new">NOVIDADE</span></div>
+                        <p class="product-category">TECNOLOGIA</p>
+                        <h3>Teclado Gamer RGB</h3>
+                        <p class="product-description">Iluminação RGB e layout completo para suas partidas.</p>
+                        <p class="price">R$ 199,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=teclado-gamer">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="oculos-sol" data-category="acessorios" data-name="óculos de sol aviador" data-description="Óculos de sol estilo aviador com armação preta e lentes escuras. Um acessório clássico para o dia a dia.">
+                    <a class="product-detail-link" href="product.html?id=oculos-sol" aria-label="Ver detalhes de Óculos de Sol Aviador">
+                        <div class="product-art art-yellow"><img src="assets/oculos-sol.png" alt="Óculos de sol estilo aviador com armação preta e lentes escuras"></div>
+                        <p class="product-category">ACESSÓRIOS</p>
+                        <h3>Óculos de Sol Aviador</h3>
+                        <p class="product-description">Armação preta e lentes escuras em um modelo clássico.</p>
+                        <p class="price">R$ 119,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=oculos-sol">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="bone-tarkov" data-category="acessorios" data-name="boné tático usec" data-description="Boné tático preto e verde-oliva com bordado USEC e referências visuais de Escape from Tarkov.">
+                    <a class="product-detail-link" href="product.html?id=bone-tarkov" aria-label="Ver detalhes de Boné Tático USEC">
+                        <div class="product-art art-yellow"><img src="assets/bone-tarkov.png" alt="Boné tático preto e verde-oliva com bordado USEC"></div>
+                        <p class="product-category">ACESSÓRIOS</p>
+                        <h3>Boné Tático USEC</h3>
+                        <p class="product-description">Boné preto e verde-oliva com bordado inspirado em Escape from Tarkov.</p>
+                        <p class="price">R$ 119,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=bone-tarkov">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="relogio-pulso" data-category="acessorios" data-name="relógio de pulso minimalista" data-description="Relógio de pulso preto com mostrador analógico minimalista e pulseira de malha.">
+                    <a class="product-detail-link" href="product.html?id=relogio-pulso" aria-label="Ver detalhes de Relógio de Pulso Minimalista">
+                        <div class="product-art art-yellow"><img src="assets/relogio-pulso.png" alt="Relógio de pulso preto com mostrador minimalista"></div>
+                        <p class="product-category">ACESSÓRIOS</p>
+                        <h3>Relógio de Pulso Minimalista</h3>
+                        <p class="product-description">Design preto e elegante para acompanhar sua rotina.</p>
+                        <p class="price">R$ 199,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=relogio-pulso">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="suporte-celular" data-category="acessorios" data-name="suporte ajustável para celular" data-description="Suporte ajustável para celular com base estável, ideal para assistir vídeos e fazer chamadas com as mãos livres.">
+                    <a class="product-detail-link" href="product.html?id=suporte-celular" aria-label="Ver detalhes de Suporte Ajustável para Celular">
+                        <div class="product-art art-yellow"><img src="assets/suporte-celular.png" alt="Suporte preto ajustável segurando um celular"></div>
+                        <p class="product-category">ACESSÓRIOS</p>
+                        <h3>Suporte Ajustável para Celular</h3>
+                        <p class="product-description">Deixe o celular apoiado para assistir vídeos ou fazer chamadas.</p>
+                        <p class="price">R$ 59,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=suporte-celular">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+                <article class="product-card" data-id="garrafa-termica" data-category="bem-estar" data-name="garrafa térmica" data-description="Garrafa térmica compacta para manter sua bebida à mão durante o trabalho, os estudos ou os passeios. Um formato fácil de transportar e incluir na rotina.">
+                    <a class="product-detail-link" href="product.html?id=garrafa-termica" aria-label="Ver detalhes de Garrafa Térmica Compacta">
+                        <div class="product-art art-green"><img src="assets/garrafa.png" alt="Garrafa térmica preta"></div>
+                        <p class="product-category">BEM-ESTAR</p>
+                        <h3>Garrafa Térmica Compacta</h3>
+                        <p class="product-description">Uma companhia compacta para manter sua bebida por perto.</p>
+                        <p class="price">R$ 74,90</p>
+                    </a>
+                    <a class="details-button" href="product.html?id=garrafa-termica">Ver detalhes</a>
+                    <button class="add-button" type="button">Adicionar à sacola</button>
+                </article>
+            </div>
+            <p class="empty-message" hidden>Nenhum produto encontrado. Tente outra busca.</p>
+        </section>
+
+        <section class="benefits" aria-label="Vantagens da Maddfam">
+            <div><span aria-hidden="true">↗</span><p><strong>Modo demonstrativo</strong><br>Nenhuma cobrança é realizada</p></div>
+            <div><span aria-hidden="true">♡</span><p><strong>Escolhas especiais</strong><br>Produtos selecionados</p></div>
+            <div><span aria-hidden="true">⌂</span><p><strong>Dados no seu navegador</strong><br>Sem backend conectado</p></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="#" aria-label="Maddfam, início"><img class="brand-logo" src="assets/maddfam-logo.png" alt=""></a>
+        <p>Boas escolhas para o seu dia.</p>
+        <a class="purchases-link" href="purchases.html">Minhas compras</a>
+        <small>© 2026 Maddfam. Todos os direitos reservados.</small>
+    </footer>
+
+    <p class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

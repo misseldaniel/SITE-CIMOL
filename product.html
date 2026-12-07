@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Detalhes do produto na Maddfam.">
+    <title>Produto — Maddfam</title>
+    <script src="theme.js"></script>
+    <script src="products-data.js" defer></script>
+    <script src="category-menu.js" defer></script>
+    <script src="customer-account.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="product-page.js" defer></script>
+</head>
+<body class="product-page">
+    <div class="topbar">Na compra acima de R$499,99 ganhe frete grátis</div>
+
+    <header class="site-header product-page-header">
+        <a class="brand" href="index.html" aria-label="Maddfam, início"><img class="brand-logo" src="assets/maddfam-logo.png" alt=""></a>
+        <form class="search product-page-search" role="search">
+            <label class="sr-only" for="product-search-input">Buscar produtos</label>
+            <input id="product-search-input" type="search" placeholder="O que você está procurando?">
+            <button type="submit" aria-label="Buscar">⌕</button>
+        </form>
+        <a class="customer-account" href="purchases.html">
+            <span class="customer-greeting">Cadastre-se</span>
+            <span class="customer-orders">Antes da compra</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+            <span aria-hidden="true">☾</span>
+        </button>
+        <a class="cart-button" href="index.html#carrinho" aria-label="Carrinho com 0 produtos">
+            <span aria-hidden="true">♧</span>
+            <span class="cart-label">Carrinho</span>
+            <span class="cart-count" aria-live="polite">0</span>
+        </a>
+    </header>
+
+    <div class="account-overlay" hidden></div>
+    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-registration-title" aria-describedby="account-registration-description" aria-hidden="true" tabindex="-1">
+        <button class="account-close" type="button" aria-label="Fechar cadastro">×</button>
+        <p class="eyebrow">CADASTRO DO CLIENTE</p>
+        <h2 id="account-registration-title">Cadastre seus dados</h2>
+        <p class="account-description" id="account-registration-description">Salve nome, e-mail e telefone para agilizar sua compra. Este cadastro demonstrativo fica apenas neste navegador; não há senha, login protegido nem sincronização com uma loja.</p>
+        <form class="account-form">
+            <label class="account-name">Nome completo
+                <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label class="account-email">E-mail
+                <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="account-phone">Telefone
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            </label>
+            <p class="account-feedback" role="status" aria-live="polite" hidden></p>
+            <button class="account-submit" type="submit">Salvar cadastro</button>
+        </form>
+        <div class="account-registration-success" hidden>
+            <p class="account-feedback success" role="status" aria-live="polite">Cadastro salvo neste navegador. Seus dados serão preenchidos no checkout.</p>
+            <a class="account-submit" href="purchases.html">Minha conta</a>
+        </div>
+    </section>
+
+    <nav class="category-nav" id="categorias" aria-label="Navegação e categorias de produtos">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#produtos">Produtos</a>
+        <details class="category-dropdown">
+            <summary class="category-dropdown-toggle">Categorias</summary>
+            <div class="category-dropdown-menu" aria-label="Categorias">
+                <a href="index.html?category=casa#produtos" data-category="casa">Casa</a>
+                <a href="index.html?category=tecnologia#produtos" data-category="tecnologia">Tecnologia</a>
+                <a href="index.html?category=acessorios#produtos" data-category="acessorios">Acessórios</a>
+                <a href="index.html?category=bem-estar#produtos" data-category="bem-estar">Bem-estar</a>
+            </div>
+        </details>
+        <a href="index.html?category=todos#produtos" data-category="todos">Todos</a>
+    </nav>
+
+    <main class="product-page-main">
+        <p class="product-breadcrumb"><a href="index.html">Início</a><span aria-hidden="true">/</span><a href="index.html#produtos">Produtos</a><span aria-hidden="true">/</span><span class="product-breadcrumb-name">Produto</span></p>
+
+        <p class="product-loading">Carregando produto...</p>
+        <section class="product-detail-layout" hidden aria-labelledby="product-name">
+            <div class="product-detail-art"></div>
+            <div class="product-detail-copy">
+                <p class="product-category product-detail-category"></p>
+                <h1 id="product-name"></h1>
+                <p class="product-detail-description"></p>
+            </div>
+            <aside class="product-buy-panel" aria-label="Comprar este produto">
+                <p class="product-buy-label">Preço</p>
+                <strong class="product-buy-price"></strong>
+                <label class="product-quantity-label" for="product-quantity">Quantidade</label>
+                <input id="product-quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric">
+                <button class="product-buy-now" type="button">Comprar agora</button>
+                <button class="product-add-to-cart" type="button">Adicionar à sacola</button>
+                <p class="product-purchase-feedback" role="status" aria-live="polite"></p>
+                <p class="product-buy-note">Pedido demonstrativo: nenhuma cobrança será realizada.</p>
+            </aside>
+        </section>
+
+        <section class="product-not-found" hidden aria-labelledby="product-not-found-title">
+            <p class="eyebrow">PRODUTO INDISPONÍVEL</p>
+            <h1 id="product-not-found-title">Não encontramos este produto.</h1>
+            <p>Volte à loja e escolha um dos produtos disponíveis.</p>
+            <a class="primary-button" href="index.html#produtos">Voltar à loja <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="index.html" aria-label="Maddfam, início"><img class="brand-logo" src="assets/maddfam-logo.png" alt=""></a>
+        <p>Boas escolhas para o seu dia.</p>
+        <a class="purchases-link" href="purchases.html">Minhas compras</a>
+        <small>© 2026 Maddfam. Todos os direitos reservados.</small>
+    </footer>
+</body>
+</html>

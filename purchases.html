@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Acesse seus dados e pedidos na Maddfam.">
+    <title>Minha conta — Maddfam</title>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="cep.js" defer></script>
+    <script src="purchases.js" defer></script>
+</head>
+<body class="purchases-page">
+    <div class="topbar">Na compra acima de R$499,99 ganhe frete grátis</div>
+
+    <header class="site-header checkout-header">
+        <a class="brand" href="index.html" aria-label="Maddfam, início"><img class="brand-logo" src="assets/maddfam-logo.png" alt=""></a>
+        <a class="checkout-back" href="index.html">← Voltar para a loja</a>
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+            <span aria-hidden="true">☾</span>
+        </button>
+    </header>
+
+    <main class="account-main">
+        <div class="account-layout">
+            <nav class="account-sidebar" aria-label="Menu da conta">
+                <button class="account-nav-item selected" type="button" data-account-view="overview" data-account-title="Minha Conta">
+                    <span aria-hidden="true">♙</span> Minha Conta
+                </button>
+                <button class="account-nav-item" type="button" data-account-view="orders" data-account-title="Meus Pedidos">
+                    <span aria-hidden="true">▤</span> Meus Pedidos
+                </button>
+                <button class="account-nav-item" type="button" data-account-view="favorites" data-account-title="Meus Favoritos">
+                    <span aria-hidden="true">♥</span> Meus Favoritos
+                </button>
+                <button class="account-nav-item" type="button" data-account-view="addresses" data-account-title="Endereços">
+                    <span aria-hidden="true">⌖</span> Endereços
+                </button>
+                <button class="account-nav-item" type="button" data-account-view="details" data-account-title="Meus Dados">
+                    <span aria-hidden="true">⚙</span> Meus Dados
+                </button>
+            </nav>
+
+            <section class="account-panel">
+                <div class="account-breadcrumb">
+                    <a href="index.html">Início</a><span>/</span><span class="account-current-page">Minha Conta</span>
+                </div>
+
+                <section class="account-view" data-view="overview">
+                    <div class="account-welcome">
+                        <span class="account-welcome-icon" aria-hidden="true">♙</span>
+                        <div>
+                            <h1>Olá, <span class="account-first-name">cliente</span></h1>
+                            <p>Aqui você encontra as informações da sua conta e pode acompanhar seus pedidos.</p>
+                        </div>
+                    </div>
+                    <div class="account-shortcuts">
+                        <button class="account-shortcut" type="button" data-account-view="details">
+                            <span aria-hidden="true">♙</span><strong>Meus Dados</strong>
+                        </button>
+                        <button class="account-shortcut" type="button" data-account-view="orders">
+                            <span aria-hidden="true">▤</span><strong>Meus Pedidos</strong>
+                        </button>
+                        <button class="account-shortcut" type="button" data-account-view="addresses">
+                            <span aria-hidden="true">⌖</span><strong>Endereços</strong>
+                        </button>
+                        <button class="account-shortcut" type="button" data-account-view="favorites">
+                            <span aria-hidden="true">♥</span><strong>Favoritos</strong>
+                        </button>
+                    </div>
+                    <section class="account-overview-orders" aria-labelledby="account-overview-orders-title">
+                        <div class="account-orders-heading">
+                            <h2 id="account-overview-orders-title">Últimos pedidos</h2>
+                            <button class="view-all-orders" type="button" data-account-view="orders">Ver todos</button>
+                        </div>
+                        <div class="overview-purchases-list"></div>
+                        <div class="overview-purchases-empty" hidden>
+                            <p></p>
+                            <a class="checkout-submit" href="index.html">Continuar comprando</a>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="account-view" data-view="orders" hidden>
+                    <p class="eyebrow">SEU HISTÓRICO</p>
+                    <h1>Meus pedidos</h1>
+                    <div class="purchases-list" aria-live="polite"></div>
+                    <div class="purchases-empty" hidden>
+                        <p></p>
+                        <a class="checkout-submit" href="index.html">Continuar comprando</a>
+                    </div>
+                </section>
+
+                <section class="account-view" data-view="details" hidden>
+                    <p class="eyebrow">SUA CONTA</p>
+                    <h1>Meus dados</h1>
+                    <div class="account-info-card">
+                        <dl class="customer-profile-details"></dl>
+                        <p class="account-no-profile" hidden>Seus dados aparecerão aqui após o cadastro durante uma compra.</p>
+                    </div>
+                </section>
+
+                <section class="account-view" data-view="addresses" hidden>
+                    <div class="address-section-heading">
+                        <div>
+                            <p class="eyebrow">ENTREGA</p>
+                            <h1>Endereços</h1>
+                        </div>
+                        <button class="address-add-button" type="button" hidden>Adicionar endereço</button>
+                    </div>
+                    <p class="addresses-guest-message" hidden>Cadastre seus dados durante uma compra para gerenciar endereços.</p>
+                    <div class="addresses-list"></div>
+                    <div class="addresses-empty" hidden>
+                        <p>Você ainda não cadastrou endereços.</p>
+                    </div>
+                    <form class="address-form" hidden>
+                        <h2 class="address-form-title">Adicionar endereço</h2>
+                        <div class="address-form-grid">
+                            <label>Identificação do endereço
+                                <input name="label" type="text" placeholder="Casa, trabalho..." required>
+                            </label>
+                            <label>Destinatário
+                                <input name="recipient" type="text" autocomplete="name" required>
+                            </label>
+                            <label>CEP
+                                <input name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" required>
+                                <small class="cep-feedback" aria-live="polite"></small>
+                                <small class="cep-lookup-note">Consulta automática pelo serviço público ViaCEP.</small>
+                            </label>
+                            <label class="address-form-wide">Rua, avenida ou endereço
+                                <input name="address" type="text" autocomplete="street-address" required>
+                            </label>
+                            <label>Número
+                                <input name="number" type="text" inputmode="numeric" placeholder="Ex.: 123" required>
+                            </label>
+                            <label>Bairro
+                                <input name="neighborhood" type="text" autocomplete="address-level3" required>
+                            </label>
+                            <label>Cidade
+                                <input name="city" type="text" autocomplete="address-level2" required>
+                            </label>
+                            <label>Estado (UF)
+                                <input name="state" type="text" autocomplete="address-level1" maxlength="2" required>
+                            </label>
+                            <label>Complemento
+                                <input name="complement" type="text" autocomplete="address-line2">
+                            </label>
+                            <label class="address-default-option">
+                                <input name="isDefault" type="checkbox">
+                                Usar como endereço principal
+                            </label>
+                        </div>
+                        <div class="address-form-actions">
+                            <button class="address-save-button" type="submit">Salvar endereço</button>
+                            <button class="address-cancel-button" type="button">Cancelar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="account-view" data-view="favorites" hidden>
+                    <p class="eyebrow">SUA SELEÇÃO</p>
+                    <h1>Meus favoritos</h1>
+                    <div class="account-info-card">
+                        <p>A área de favoritos estará disponível em breve.</p>
+                    </div>
+                </section>
+
+                <p class="purchases-note">Os dados e pedidos ficam salvos neste navegador.</p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
