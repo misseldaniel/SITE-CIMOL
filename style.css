@@ -1,5 +1,7 @@
+/* Carrega as fontes usadas nos textos e títulos da loja. */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
+/* Define cores, fonte padrão e ajustes globais da página. */
 :root {
     font-family: "DM Sans", Arial, sans-serif;
     color: #253140;
@@ -25,6 +27,7 @@ button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 
+/* Faixa superior com o aviso promocional da loja. */
 .topbar {
     padding: 9px 16px;
     background: #123f70;
@@ -34,6 +37,7 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: .04em;
 }
 
+/* Organiza a marca, busca, conta, sacola e controles do cabeçalho. */
 .site-header {
     width: min(1160px, calc(100% - 48px));
     min-height: 88px;
@@ -44,6 +48,7 @@ a { color: inherit; text-decoration: none; }
     gap: 30px;
 }
 
+/* Nome e imagem da marca no cabeçalho. */
 .brand {
     font-family: Manrope, Arial, sans-serif;
     font-size: 30px;
@@ -61,6 +66,7 @@ a { color: inherit; text-decoration: none; }
 
 .brand span { color: var(--accent); }
 
+/* Campo de busca e botão para pesquisar produtos. */
 .search {
     width: auto;
     max-width: 440px;
@@ -96,6 +102,8 @@ a { color: inherit; text-decoration: none; }
     cursor: pointer;
 }
 
+/* Botão da sacola, contador de produtos e alternância de tema. */
+/* Ações do cabeçalho relacionadas à sacola. */
 .cart-button {
     display: flex;
     align-items: center;
@@ -137,6 +145,7 @@ a { color: inherit; text-decoration: none; }
     font-size: 11px;
 }
 
+/* Saudação e atalho para a conta do cliente. */
 .customer-account {
     display: grid;
     flex: 0 0 auto;
@@ -150,6 +159,7 @@ a { color: inherit; text-decoration: none; }
 .customer-orders { color: var(--muted); font-size: 11px; }
 .customer-account:hover .customer-orders { color: var(--accent); }
 
+/* Fundo escuro e painel lateral que exibem o conteúdo da sacola. */
 .cart-overlay {
     position: fixed;
     inset: 0;
@@ -174,6 +184,7 @@ a { color: inherit; text-decoration: none; }
 
 .cart-drawer.open { transform: translateX(0); }
 
+/* Título e botão de fechar o painel da sacola. */
 .cart-drawer-header {
     min-height: 112px;
     display: flex;
@@ -198,6 +209,7 @@ a { color: inherit; text-decoration: none; }
     cursor: pointer;
 }
 
+/* Área rolável com os produtos adicionados à sacola. */
 .cart-items {
     flex: 1;
     overflow-y: auto;
@@ -255,6 +267,7 @@ a { color: inherit; text-decoration: none; }
     cursor: pointer;
 }
 
+/* Mensagem e botão mostrados quando a sacola está vazia. */
 .cart-empty {
     flex: 1;
     display: flex;
@@ -279,6 +292,7 @@ a { color: inherit; text-decoration: none; }
 
 .cart-continue { padding: 0 18px; }
 
+/* Total e botão para avançar da sacola ao checkout. */
 .cart-footer {
     padding: 20px 30px 30px;
     border-top: 1px solid var(--line);
@@ -299,6 +313,7 @@ a { color: inherit; text-decoration: none; }
 
 body.cart-open, body.account-open { overflow: hidden; }
 
+/* Cabeçalho e link de retorno específicos da página de checkout. */
 .checkout-header {
     justify-content: space-between;
 }
@@ -308,6 +323,8 @@ body.cart-open, body.account-open { overflow: hidden; }
     font-size: 13px;
 }
 
+/* Cartão, etapas e formulário de identificação do checkout. */
+/* Fundo e alinhamento da área principal do checkout. */
 .checkout-main {
     min-height: calc(100dvh - 137px);
     display: grid;
@@ -342,6 +359,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 
 .checkout-description { margin-bottom: 22px; color: var(--muted); font-size: 13px; }
 
+/* Grade e aparência dos campos de identificação. */
 .checkout-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -378,6 +396,8 @@ body.cart-open, body.account-open { overflow: hidden; }
     cursor: pointer;
 }
 
+/* Dados do cliente, produtos, cupom, pagamento e totais da revisão. */
+/* Bloco de identificação e linhas de produtos da revisão. */
 .checkout-customer {
     margin: 18px 0;
     padding: 16px;
@@ -388,6 +408,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .checkout-products { display: grid; }
 .checkout-product { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
 
+/* Formas de pagamento, parcelas e formulário do cupom. */
 .checkout-payment {
     display: flex;
     flex-wrap: wrap;
@@ -419,6 +440,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     background: white;
     font: inherit;
 }
+/* Campo, botões e mensagens de aplicação do cupom. */
 .coupon-form {
     display: flex;
     align-items: end;
@@ -450,6 +472,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .coupon-feedback:empty { display: none; }
 .coupon-feedback.error { color: #a64e3c; }
 .shipping-demo-note { margin-top: 16px; }
+/* Linhas de subtotal, desconto, frete, parcelas e total. */
 .checkout-total { display: grid; gap: 9px; margin: 20px 0; font-size: 14px; }
 .checkout-total-row { display: flex; justify-content: space-between; gap: 14px; }
 .checkout-total-row strong { text-align: right; }
@@ -461,6 +484,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .checkout-feedback:empty { display: none; }
 .checkout-feedback.error { color: #a64e3c; }
 
+/* Tela apresentada depois que o pedido demonstrativo é registrado. */
 .checkout-success {
     min-height: 380px;
     display: flex;
@@ -481,12 +505,14 @@ body.cart-open, body.account-open { overflow: hidden; }
 .checkout-success .checkout-submit { width: 200px; }
 .checkout-success-back { margin-top: 16px; }
 
+/* Estrutura geral, menu lateral e navegação da área da conta. */
 .account-main {
     min-height: calc(100dvh - 137px);
     padding: 42px 24px 70px;
     background: #f5f7fa;
 }
 
+/* Coloca menu lateral e conteúdo da conta lado a lado. */
 .account-layout {
     width: min(1200px, 100%);
     margin: 0 auto;
@@ -496,6 +522,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     gap: 26px;
 }
 
+/* Menu de navegação das páginas da conta. */
 .account-sidebar {
     display: grid;
     overflow: hidden;
@@ -526,6 +553,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-breadcrumb a:hover { color: var(--accent); }
 .account-view > h1 { margin-bottom: 22px; font-size: clamp(28px, 4vw, 36px); }
 
+/* Apresentação e mensagem de boas-vindas da conta. */
 .account-welcome {
     display: flex;
     align-items: center;
@@ -549,6 +577,8 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-welcome h1 { margin: 0 0 4px; font-size: clamp(28px, 4vw, 36px); }
 .account-welcome p { max-width: 720px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
+/* Atalhos e resumo dos pedidos na visão inicial da conta. */
+/* Atalhos para as principais áreas da conta. */
 .account-shortcuts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -574,6 +604,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-shortcut > span { color: var(--accent); font-size: 23px; }
 .account-shortcut strong { font-size: 12px; text-transform: uppercase; }
 
+/* Cabeçalho e lista resumida de pedidos na visão geral. */
 .account-overview-orders { margin-top: 34px; }
 .account-orders-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .account-orders-heading h2 { margin: 0; font-size: 21px; text-transform: uppercase; }
@@ -592,6 +623,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .view-all-orders:hover { background: #e7f0f8; }
 .overview-purchases-list { display: grid; gap: 16px; }
 
+/* Cartão com os dados do perfil do cliente. */
 .account-info-card {
     padding: 24px;
     border: 1px solid var(--line);
@@ -604,6 +636,8 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-no-profile { margin: 0; color: var(--muted); font-size: 13px; }
 .account-no-profile[hidden] { display: none; }
 
+/* Lista, cartões e formulário para gerenciar endereços salvos. */
+/* Cabeçalho da área de endereços e botão para adicionar endereço. */
 .address-section-heading {
     display: flex;
     align-items: center;
@@ -668,6 +702,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .addresses-empty p, .addresses-guest-message { margin: 0; color: var(--muted); font-size: 13px; }
 .addresses-guest-message { padding: 18px; border: 1px solid var(--line); background: white; }
 
+/* Formulário de cadastro e edição de endereço. */
 .address-form {
     margin-top: 20px;
     padding: 22px;
@@ -689,6 +724,8 @@ body.cart-open, body.account-open { overflow: hidden; }
 .address-form-grid .address-default-option { display: flex; align-items: center; gap: 9px; }
 .address-form-actions { display: flex; gap: 10px; margin-top: 18px; }
 
+/* Histórico de compras: cartões dos pedidos, ações e itens. */
+/* Espaçamento entre os pedidos do histórico de compras. */
 .purchases-list { display: grid; gap: 18px; }
 
 .purchase-order {
@@ -772,6 +809,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .purchases-empty .checkout-submit { width: 220px; margin: 0 auto; text-decoration: none; }
 .purchases-note { margin: 20px 0 0; color: var(--muted); font-size: 11px; }
 
+/* Fundo e janela modal de cadastro ou acesso à conta. */
 .account-overlay {
     position: fixed;
     inset: 0;
@@ -779,6 +817,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     background: rgb(27 43 61 / 48%);
 }
 
+/* Janela modal de conta, centralizada sobre a página. */
 .account-modal {
     position: fixed;
     top: 50%;
@@ -820,6 +859,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-form[hidden],
 .account-registration-success[hidden] { display: none; }
 
+/* Formulário de cadastro da conta dentro do modal. */
 .account-form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -851,6 +891,7 @@ body.cart-open, body.account-open { overflow: hidden; }
 .account-submit { display: flex; width: 100%; align-items: center; justify-content: center; text-decoration: none; }
 .account-registration-success { display: grid; gap: 16px; }
 
+/* Botões e informações do pedido exibidos no fluxo da conta. */
 .account-submit, .confirm-purchase {
     min-height: 46px;
     border: 0;
@@ -860,6 +901,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     cursor: pointer;
 }
 
+/* Produtos, endereço, pagamento e total na área do pedido. */
 .purchase-products {
     display: grid;
     gap: 8px;
@@ -891,6 +933,8 @@ body.cart-open, body.account-open { overflow: hidden; }
 .purchase-total { display: flex; justify-content: space-between; margin: 20px 0; font-size: 14px; }
 .confirm-purchase { width: 100%; }
 
+/* Navegação horizontal e menu suspenso de categorias. */
+/* Faixa de navegação entre seções e categorias da loja. */
 .category-nav {
     min-height: 48px;
     display: flex;
@@ -917,6 +961,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     color: var(--ink);
 }
 
+/* Menu suspenso para opções de categoria. */
 .category-dropdown {
     position: relative;
     height: 48px;
@@ -969,6 +1014,8 @@ body.cart-open, body.account-open { overflow: hidden; }
     color: var(--ink);
 }
 
+/* Banner principal e seus controles de slides. */
+/* Área visual do banner principal. */
 .hero {
     position: relative;
     width: min(1160px, calc(100% - 48px));
@@ -978,6 +1025,7 @@ body.cart-open, body.account-open { overflow: hidden; }
     background: #eef2f7;
 }
 
+/* Slides, conteúdo e arte do banner rotativo. */
 .hero-slide {
     position: absolute;
     inset: 0;
@@ -1068,6 +1116,7 @@ h1 {
 }
 
 .hero-note { position: absolute; right: -44px; bottom: 24px; color: #4b627b; font-size: 12px; line-height: 1.35; }
+/* Setas, pontos e controle de pausa do banner. */
 .hero-controls {
     position: absolute;
     right: 20px;
@@ -1104,11 +1153,13 @@ h1 {
 .hero-pause { border: 0; padding: 6px 4px; background: transparent; color: #586574; font-size: 10px; cursor: pointer; }
 .hero-index { color: #627184; font-size: 10px; letter-spacing: .12em; white-space: nowrap; }
 
+/* Seção de produtos: filtro de preço, grade, cartões e botões. */
 .products-section {
     width: min(1160px, calc(100% - 48px));
     margin: 74px auto 76px;
 }
 
+/* Título e descrição que introduzem a grade de produtos. */
 .section-heading {
     margin-bottom: 26px;
     display: flex;
@@ -1123,6 +1174,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 
 .section-heading > p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
 
+/* Formulário para filtrar produtos por preço. */
 .price-filter {
     display: flex;
     align-items: end;
@@ -1154,6 +1206,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 .price-filter .price-clear { border: 1px solid var(--line); background: transparent; color: var(--ink); }
 
+/* Colunas e espaçamento dos cartões de produto. */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1165,6 +1218,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 .product-detail-link { display: block; color: inherit; text-decoration: none; }
 .product-detail-link:hover h3 { color: var(--accent); }
 
+/* Imagem, etiqueta e texto de cada cartão de produto. */
 .product-art {
     position: relative;
     height: 244px;
@@ -1205,6 +1259,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 .product-description { min-height: 36px; margin-bottom: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .price { margin-bottom: 13px; font-size: 14px; font-weight: 700; }
 
+/* Botões de detalhes e de adicionar produto à sacola. */
 .details-button {
     width: 100%;
     min-height: 38px;
@@ -1240,12 +1295,14 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 
 .empty-message { margin: 24px 0; color: var(--muted); }
 
+/* Página de detalhes de um produto e painel de compra. */
 .product-page-main {
     width: min(1160px, calc(100% - 48px));
     min-height: calc(100dvh - 230px);
     margin: 0 auto;
     padding: 12px 0 64px;
 }
+/* Navegação de localização e conteúdo da página do produto. */
 .product-breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -1265,6 +1322,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 .product-detail-layout[hidden],
 .product-not-found[hidden],
 .product-loading[hidden] { display: none; }
+/* Imagem, descrição e painel de compra do produto. */
 .product-detail-art {
     min-height: 500px;
     display: grid;
@@ -1324,6 +1382,8 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 .product-not-found h1 { font-size: clamp(26px, 4vw, 38px); }
 .product-not-found > p:not(.eyebrow) { margin: 16px 0 26px; color: var(--muted); }
 
+/* Benefícios da loja, rodapé e aviso temporário de interação. */
+/* Faixa com benefícios e informações institucionais do rodapé. */
 .benefits {
     min-height: 112px;
     display: flex;
@@ -1351,6 +1411,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 .site-footer .brand { font-size: 25px; }
 .site-footer p, .site-footer small { margin: 0; color: var(--muted); font-size: 12px; }
 
+/* Notificação temporária exibida após ações da loja. */
 .toast {
     position: fixed;
     right: 24px;
@@ -1369,11 +1430,13 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 
 .toast.visible { transform: translateY(0); opacity: 1; }
+/* Esconde rótulos apenas visuais e destaca elementos acessíveis pelo teclado. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 :focus-visible { outline: 3px solid #1766a5; outline-offset: 3px; }
 
 @media (max-width: 760px) {
+    /* Ajusta cabeçalho, navegação e páginas para telas menores. */
     .site-header { width: calc(100% - 32px); min-height: 76px; gap: 14px; }
     .brand { font-size: 26px; }
     .brand-logo { width: 108px; height: 76px; }
@@ -1433,6 +1496,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 
 @media (max-width: 980px) {
+    /* Redistribui os detalhes do produto em duas colunas. */
     .product-detail-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; }
     .product-detail-art { grid-column: 1; grid-row: 1 / span 2; }
     .product-detail-copy { grid-column: 2; grid-row: 1; }
@@ -1440,6 +1504,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 
 @media (max-width: 620px) {
+    /* Empilha os detalhes do produto em uma única coluna no celular. */
     .product-detail-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .product-detail-art { min-height: 320px; grid-column: 1; grid-row: auto; }
     .product-detail-art img { height: 290px; }
@@ -1449,6 +1514,7 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 
 @media (max-width: 400px) {
+    /* Reduz espaçamentos e tamanhos em celulares estreitos. */
     .site-header { gap: 10px; }
     .brand { font-size: 23px; }
     .brand-logo { width: 90px; height: 68px; }
@@ -1465,15 +1531,18 @@ h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 32px); }
 }
 
 @media (max-width: 340px) {
+    /* Oculta informações secundárias em telas muito pequenas. */
     .site-header { gap: 6px; }
     .customer-account { font-size: 10px; }
     .customer-orders { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* Respeita a preferência do usuário por menos animações. */
     .hero-slide, .hero-dot::before { transition: none; }
 }
 
+/* Cores globais do tema escuro e adaptações visuais dos componentes. */
 html[data-theme="dark"] {
     color-scheme: dark;
     color: #eaf0f6;
